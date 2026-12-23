@@ -31,7 +31,7 @@ export const pairs = (n,skip=0) => {
   const a=values(n).slice(skip)
   return a.flatMap((v,i)=>i%2?[]:[[v,a[i+1]]])
 }
-export const origin=val(3), legal=val(5), [email,phone,address]=values(6), pdf=val(55,3)
+export const origin=val(3), legal=val(5,1), [email,phone,address]=values(6), pdf=val(55,3)
 export const wa=val(458,2), nav=pairs(8)
 export const faq=range(379,6,(_,i)=>[val(379+i*2),val(380+i*2)])
 export const models=[96,144,187,220,253].map((n,i)=>({
