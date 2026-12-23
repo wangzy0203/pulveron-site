@@ -7,6 +7,7 @@ export function image(name,alt,{priority=false,extra=''}={}) {
 }
 const brand=`<a class="brand" href="/">${data('../assets/pulveron.svg').replace('<svg ','<svg role="img" aria-label="PULVERON" ')}</a>`
 const orgID=origin+'/#organization', siteID=origin+'/#website', share=origin+'/assets/og-pulveron.jpg'
+const logo=origin+'/apple-touch-icon.png'
 const crumbs=p=>{
   const parent=nav.find(([,url])=>p.path.startsWith(url)&&p.path!==url)
   return [['PULVERON','/'],...(parent?[parent]:[]),[nav.find(([,url])=>p.path===url)?.[0]||p.h1,p.path]]
@@ -14,12 +15,14 @@ const crumbs=p=>{
 function schema(p) {
   if (p.type==='Organization') return [
     {'@type':'Organization','@id':orgID,name:'PULVERON',legalName:legal,url:origin,email,telephone:phone,
-      logo:origin+'/assets/pulveron.svg',address:{'@type':'PostalAddress',addressLocality:'Xingyang, Zhengzhou',addressRegion:'Henan',addressCountry:'CN'}},
+      logo,address:{'@type':'PostalAddress',addressLocality:'Xingyang, Zhengzhou',addressRegion:'Henan',addressCountry:'CN'}},
     {'@type':'WebSite','@id':siteID,name:'PULVERON',url:origin,publisher:{'@id':orgID},inLanguage:'en'}]
   const url=origin+p.path, id=url+'#breadcrumb'
   const breadcrumb={'@type':'BreadcrumbList','@id':id,itemListElement:crumbs(p).map(([name,link],i)=>({'@type':'ListItem',position:i+1,name,item:origin+link}))}
   const entity={'@type':p.type,url,name:p.h1,description:p.description,inLanguage:'en',isPartOf:{'@id':siteID}}
-  if(p.type==='Article') Object.assign(entity,{headline:p.h1,author:{'@type':'Organization',name:val(400).split(' · ')[0]},publisher:{'@id':orgID},mainEntityOfPage:url,image:share})
+  if(p.type==='Article') Object.assign(entity,{headline:p.h1,author:{'@type':'Organization',name:val(400).split(' · ')[0]},
+    publisher:{'@type':'Organization','@id':orgID,name:'PULVERON',logo},
+    datePublished:'2026-12-23',dateModified:'2026-12-23',mainEntityOfPage:url,image:share})
   else entity.breadcrumb={'@id':id}
   if(p.type==='FAQPage') entity.mainEntity=faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))
   return [breadcrumb,entity]

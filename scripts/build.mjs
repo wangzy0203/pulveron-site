@@ -8,9 +8,10 @@ import {home,products,detail,auxiliary} from '../src/equipment.mjs'
 import {solutionsPage,about,cases,resources,article,contact,privacy,lost} from '../src/pages.mjs'
 
 const root = fileURLToPath(src)
+assert.deepEqual(readdirSync(join(root,'public/api/.logs')),['.htaccess'])
 const dist = fileURLToPath(new URL(process.argv.includes('--candidate')?'../.work/dist/':'../dist/',src))
 for(const [file,digest] of Object.entries({
-  'llms.txt':'e7a1070438844bbe13ecbaf48aa4fb5395a6ae5377e48a577b974361641751e9',
+  'llms.txt':'c7cec595b55da127decef9b442c44ed1f4168e6f53b4979f8d30dcc6c2c383b1',
   'llms-full.txt':'a5345c4bc16260d593ad78ef33521e7437fbbe1ab41aadc199008aa9ec44e0d1',
   [pdf]:'e983d4343b14586ffba538b139c68a605490239eb92934578915484315472fad'
 })) assert.equal(sha(readFileSync(join(root,'public',file))),digest,file)

@@ -74,6 +74,7 @@
   const form=one('#inquiry')
   if (form) {
     const fields=form.elements, select=fields.equipment, hint=one('#prefill')
+    const categories=new Map(Array.from(select.options,option=>[option,option.value]))
     const original=one('.connect a').href
     const params=new URLSearchParams(location.search)
     // Only approved options may become a context or a tracking label.
@@ -117,22 +118,27 @@
       if (!production) return feedback('failed')
       submit.disabled=true
       feedback('sending')
+      const equipmentSeries=categories.get(select.selectedOptions[0]) || 'general'
       try {
         const response=await fetch(form.action, {method:'POST',body:new FormData(form),headers:{Accept:'application/json'},
           mode:'same-origin',redirect:'error',signal:AbortSignal.timeout(15000)})
-        const data=response.status===200 && response.ok && await response.json()
-        feedback(data && (data.ok===true || data.success===true) ? 'sent':'failed')
+        const data=!response.redirected && response.status===200 && await response.json()
+        if (!data || data.ok!==true || data.success!==true) return feedback('failed')
       } catch {
-        feedback('failed')
+        return feedback('failed')
       } finally {
         submit.disabled=false
+      }
+      feedback('sent')
+      if (typeof window.gtag==='function') {
+        window.gtag('event','generate_lead',{event_category:'inquiry',equipment_series:equipmentSeries})
       }
     })
   }
 
   if (!production) return
   const {GA4_MEASUREMENT_ID:ga,CLARITY_PROJECT_ID:clarity}=window.PULVERON_ANALYTICS || {}
-  const enableGA=/^G-[A-Z0-9]{10}$/.test(ga)
+  const enableGA=typeof ga==='string' && /^G-[A-Z0-9]{10}$/.test(ga)
   const enableClarity=typeof clarity==='string' && /^[a-z0-9]{8,16}$/.test(clarity)
   if (!enableGA && !enableClarity) return
   function load(src) {
@@ -146,16 +152,17 @@
     window.dataLayer=window.dataLayer||[]
     window.gtag=function(){window.dataLayer.push(arguments)}
     window.gtag('js',new Date())
-    window.gtag('config',ga,{page_location:location.origin+path,page_referrer:'',allow_google_signals:false,allow_ad_personalization_signals:false})
+    window.gtag('config',ga,{allow_google_signals:false,allow_ad_personalization_signals:false})
     load('https://www.googletagmanager.com/gtag/js?id='+ga)
   }
   if (enableClarity) {
     window.clarity=function(){(window.clarity.q=window.clarity.q||[]).push(arguments)}
     load('https://www.clarity.ms/tag/'+clarity)
   }
+  const clicks=new Set(['whatsapp_click','inquiry_entry_click','email_inquiry_click','catalogue_download','phone_click'])
   document.addEventListener('click',event=>{
     const a=event.target.closest('a[data-event]')
-    if (!a) return
+    if (!a || !clicks.has(a.dataset.event)) return
     const name=a.dataset.event
     const info={page_path:path,entry:a.closest('[data-location]')?.dataset.location||'main',
       context_label:a.closest('[data-context]')?.dataset.context||''}

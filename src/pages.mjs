@@ -58,10 +58,14 @@ function form() {
     return `<label class="${i>3?'wide':''}">${e(label)}${input}${i===4?`<small id="prefill" hidden data-prefix="${e(ui.selected.split('{context}')[0])}" data-suffix="${e(ui.selected.split('{context}')[1])}"></small>`:''}</label>`
   }).join('')
   const fail=e(ui.failed).replace(email,mail()).replace('WhatsApp '+phone,link('WhatsApp '+phone,greeting()))
+  const direct=fail.slice(fail.indexOf('Please email'))
+  const states={missing:e(ui.missing)+' '+direct,emailInvalid:e(ui.emailInvalid)+' '+direct,
+    sending:e(ui.sending),failed:fail,sent:e(ui.sent)}
   return `<form action="/api/inquiry.php" method="post" novalidate id="inquiry" data-location="form" ${attrs}>
+  <div hidden aria-hidden="true"><input type="text" name="website" autocomplete="off" tabindex="-1" ${attrs}></div>
   <div class="fields">${controls}</div>
   <button class="button" type="submit">${v(461)}${arrow}</button>
-  <div role="status" aria-live="polite" aria-atomic="true">${['missing','emailInvalid','sending','failed','sent'].map(k=>`<p hidden data-state="${k}">${k==='failed'?fail:e(ui[k])}</p>`).join('')}</div>
+  <div role="status" aria-live="polite" aria-atomic="true">${Object.entries(states).map(([key,message])=>`<p hidden data-state="${key}">${message}</p>`).join('')}</div>
   <p class="notice">${v(462).replace('Privacy Policy.',link('Privacy Policy',val(462,1))+'.')}</p></form>`
 }
 export function contact() {

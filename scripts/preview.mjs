@@ -10,7 +10,7 @@ createServer(async(req,res)=>{
     let path=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname)
     if(path.endsWith('/')) path+='index.html'
     const target=resolve(root,'.'+path)
-    if(!target.startsWith(root)||path.includes('/.'))return res.writeHead(403).end()
+    if(!target.startsWith(root)||path.includes('/.')||/\.php$/i.test(target))return res.writeHead(403).end()
     const bytes=await readFile(target)
     res.writeHead(200,{'Content-Type':types[extname(path).slice(1)]||'application/octet-stream','Cache-Control':'no-store'}).end(bytes)
   } catch {res.writeHead(404,{'Content-Type':types.html}).end(await readFile(root+'404.html'))}

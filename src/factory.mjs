@@ -19,7 +19,8 @@ function metrics(start) {
 function gallery(start,count,layout) {
   return `<div class="plant-photos ${layout}">${range(start,count,n=>{
     const [label,id]=values(n)
-    return `<figure class="reveal"><div class="photo">${image(id,label)}</div><figcaption>${e(label)}</figcaption></figure>`
+    const priority=layout==='campuses' && id==='campus-front'
+    return `<figure class="reveal"><div class="photo">${image(id,label,{priority})}</div><figcaption>${e(label)}</figcaption></figure>`
   }).join('')}</div>`
 }
 
