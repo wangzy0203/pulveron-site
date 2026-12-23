@@ -1,0 +1,22 @@
+# PULVERON Industrial Grinding Equipment
+
+> PULVERON (`https://pulveron.com`) supplies closed-circuit dry industrial grinding mills and classification systems for non-metallic minerals from 80 to 2500 mesh.
+
+## Core Equipment Series
+- [PV-RM European Raymond Mills](https://pulveron.com/products/pv-rm/): Upgraded pendulum grinding mills (PV-RM1000 to PV-RM1700), 80–400 mesh, 1.5–25 t/h, 45–185 kW main motor.
+- [PV-UM Ring-Roller Ultrafine Mills](https://pulveron.com/products/pv-um/): 3–4 layer multi-tier ring-roller micro-powder mills (PV-UM80 to PV-UM125), 325–2500 mesh (D97 45–5 μm), 0.8–10 t/h.
+- [PV-VM Standard Vertical Roller Mills](https://pulveron.com/products/pv-vm/): Industrial vertical bed-grinding mills (PV-VM1300 to PV-VM2000), 80–400 mesh, 10–45 t/h, optional hot-air drying up to 15% moisture.
+- [PV-VMX Ultrafine Vertical Roller Mills](https://pulveron.com/products/pv-vmx/): Multi-rotor superfine vertical mills (PV-VMX1100 to PV-VMX1700), 325–2500 mesh (D97 45–5 μm), 5–20 t/h.
+- [Auxiliary Equipment & Turnkey Lines](https://pulveron.com/products/auxiliary/): PV-AC dynamic turbo air classifiers (1.5–30 t/h), PV-DC pulse-jet baghouse dust collectors (5,000–50,400 m³/h), PLC automation, and valve/FIBC bagging.
+
+## Solutions, Factory & Resources
+- [Dry Mineral Solutions](https://pulveron.com/solutions/): Process setups for limestone, calcite, ground calcium carbonate (GCC), dolomite, barite, talc, gypsum, and kaolin.
+- [Factory, Quality & Service](https://pulveron.com/about/): Production base founded in 1973 in Xingyang, Zhengzhou, Henan, China (3 campuses, 100,000 m², 400+ staff, 50+ patents); 12-month core non-wear warranty, complimentary initial wear kit, 24–48h support.
+- [Field Installations](https://pulveron.com/cases/): Indoor and outdoor vertical, pendulum, and ultrafine grinding plants and export dispatch.
+- [Technical Guides, FAQ & 2026 Catalog](https://pulveron.com/resources/): Engineering selection guides, buyer FAQ, and the downloadable 16-page 2026 English catalog PDF.
+- [Contact & Inquiry](https://pulveron.com/contact/): Email `sales@pulveron.com` · WhatsApp / Tel `+86 175 0399 6333`.
+
+## Scope & Compliance Notes
+- PULVERON focuses on dry non-metallic mineral grinding lines (Mohs hardness ≤ 7). Wet metal-beneficiation ball mills, explosion-proof coal lines, and 100+ t/h cement kiln EPC plants are outside current scope.
+- Factory ISO 9001, ISO 14001, and ISO 45001 certificates cover the manufacturing and sales of ball mills and crushers at the production base and are presented as factory management references only, not dry grinding mill product certifications.
+- Full technical specifications: [llms-full.txt](https://pulveron.com/llms-full.txt)
