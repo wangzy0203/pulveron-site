@@ -14,6 +14,9 @@
 - [Factory, Quality & Service](https://pulveron.com/about/): Production base founded in 1973 in Xingyang, Zhengzhou, Henan, China (3 campuses, 100,000 m², 400+ staff, 50+ patents); 12-month core non-wear warranty, complimentary initial wear kit, 24–48h support.
 - [Field Installations](https://pulveron.com/cases/): Indoor and outdoor vertical, pendulum, and ultrafine grinding plants and export dispatch.
 - [Technical Guides, FAQ & 2026 Catalog](https://pulveron.com/resources/): Engineering selection guides, buyer FAQ, and the downloadable 16-page 2026 English catalog PDF.
+- [Guide: Raymond vs Ring-Roller vs Vertical Mill](https://pulveron.com/resources/raymond-vs-ring-roller-vs-vertical-mill/): Choosing mill architecture by target mesh, tonnage, and moisture tolerance.
+- [Guide: Ultrafine Calcium Carbonate (GCC) Grinding](https://pulveron.com/resources/calcium-carbonate-ultrafine-grinding-guide/): Controlling D97 cut points, feed moisture, and mineral whiteness from 325 to 2500 mesh.
+- [Guide: Sizing Pulse Jet Baghouse Collectors](https://pulveron.com/resources/sizing-pulse-baghouse-dry-grinding/): Calculating airflow, 0.6–1.0 m/min air-to-cloth ratios, and filter media for dry grinding circuits.
 - [Contact & Inquiry](https://pulveron.com/contact/): Email `sales@pulveron.com` · WhatsApp / Tel `+86 175 0399 6333`.
 
 ## Scope & Compliance Notes
