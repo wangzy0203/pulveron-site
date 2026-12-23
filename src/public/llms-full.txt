@@ -1,0 +1,99 @@
+# PULVERON Industrial Grinding Equipment — Complete Technical Reference
+
+- Brand: PULVERON
+- Legal / Public Operating Name: PULVERON Industrial Grinding Equipment
+- Canonical Website: https://pulveron.com
+- Slogan: Dry Mineral Grinding, Built for Continuous Output.
+- Direct Contact: sales@pulveron.com | WhatsApp / Tel: +86 175 0399 6333
+- Production Base Location: Xingyang, Zhengzhou, Henan, China
+- Downloadable 2026 English Catalog: https://pulveron.com/downloads/PULVERON-2026-Product-Catalog.pdf (16 pages, ISO A4, 5.66 MB)
+
+## 1. Brand Scope & Target Materials
+PULVERON supplies closed-circuit dry industrial grinding mills, dynamic air classifiers, pulse-jet baghouse dust collectors, and turnkey dry powder lines for non-metallic minerals with Mohs hardness up to 7:
+- Applicable dry minerals: limestone, calcite, ground calcium carbonate (GCC), dolomite, barite, talc, gypsum, kaolin, bentonite, marble, feldspar, and quartz (with selected wear linings).
+- Out-of-scope categories: wet metal-beneficiation ball mills, explosion-proof pulverized coal systems, and 100+ t/h cement kiln EPC lines.
+- Export electrical standard: 380V / 50Hz / 3-phase default, customizable across 220V–480V and 50Hz/60Hz local industrial grids.
+
+## 2. Equipment Portfolio & Technical Specifications
+
+### 2.1 PV-RM Series — Upgraded European Raymond Mills (80–400 mesh, 1.5–25 t/h)
+URL: https://pulveron.com/products/pv-rm/
+Features: Integral cast base, direct bevel-gear drive, variable-frequency turbine classifier, closed-circuit cyclone + residual pulse baghouse dust control, sealed maintenance-friendly roller assemblies.
+Benchmark: Dry limestone / calcium carbonate (Mohs ≤ 3.5, feed moisture ≤ 6%).
+
+- PV-RM1000: Ring dia. 970 mm | 3 rollers | Max feed ≤ 25 mm | 80–400 mesh | 1.5–5.5 t/h | Main motor 45 kW | Total system power 85–101 kW
+- PV-RM1300: Ring dia. 1270 mm | 4 rollers | Max feed ≤ 30 mm | 80–400 mesh | 2.5–9.0 t/h | Main motor 90 kW | Total system power 165–180 kW
+- PV-RM1500: Ring dia. 1500 mm | 4 rollers | Max feed ≤ 30 mm | 80–400 mesh | 4.0–13.0 t/h | Main motor 132 kW | Total system power 242 kW
+- PV-RM1700: Ring dia. 1700 mm | 5 rollers | Max feed ≤ 30 mm | 80–400 mesh | 6.0–25.0 t/h | Main motor 185 kW | Total system power 342 kW
+
+### 2.2 PV-UM Series — Ring-Roller Ultrafine Grinding Mills (325–2500 mesh, 0.8–10 t/h)
+URL: https://pulveron.com/products/pv-um/
+Features: 3–4 stacked ring-roller layers, zero rolling bearings inside grinding chamber (protects whiteness), frequency-controlled turbine classifier (D97 45–5 μm), full negative-pressure pulse baghouse powder recovery.
+Benchmark: Dry calcite / GCC (Mohs ≤ 5, feed moisture ≤ 4%).
+
+- PV-UM80: Ring 800 mm (3 layers, 21 rollers) | Max feed ≤ 15 mm | 325–2500 mesh | 0.8–4.0 t/h | Main motor 55 kW | Total power ~95 kW
+- PV-UM90: Ring 900 mm (3 layers, 24 rollers) | Max feed ≤ 15 mm | 325–2500 mesh | 1.0–5.5 t/h | Main motor 75 kW | Total power ~130 kW
+- PV-UM100: Ring 1000 mm (4 layers, 28 rollers) | Max feed ≤ 20 mm | 325–2500 mesh | 1.5–8.0 t/h | Main motor 110 kW | Total power ~185 kW
+- PV-UM125: Ring 1250 mm (4 layers, 40 rollers) | Max feed ≤ 20 mm | 325–2500 mesh | 2.0–10.0 t/h | Main motor 160 kW | Total power ~265 kW
+
+Indicative PV-UM output by target fineness (calcite / GCC):
+- 400 mesh (D97 ~38 μm): 2.8–4.0 / 3.8–5.5 / 5.5–8.0 / 7.0–10.0 t/h
+- 800 mesh (D97 ~18 μm): 1.5–2.2 / 2.0–3.0 / 2.8–4.2 / 3.8–5.5 t/h
+- 1250 mesh (D97 ~10 μm): 0.9–1.4 / 1.2–1.8 / 1.8–2.6 / 2.4–3.5 t/h
+- 2500 mesh (D97 ~5 μm): 0.5–0.8 / 0.7–1.0 / 1.0–1.5 / 1.4–2.0 t/h
+
+### 2.3 PV-VM Standard Series — Industrial Vertical Roller Mills (80–400 mesh, 10–45 t/h)
+URL: https://pulveron.com/products/pv-vm/
+Features: Hydraulic bed grinding, integrated dynamic air classification, optional external hot-air drying up to 15% moisture (≤ 4% ambient dry), hydraulic swing-out roller access, automated PLC load and vibration monitoring.
+Benchmark: Dry limestone / calcium carbonate at 200–325 mesh.
+
+- PV-VM1300: Table dia. 1300 mm | 2–3 rollers | Max feed ≤ 40 mm | 80–400 mesh | 10–17 t/h | Main motor 160 kW
+- PV-VM1500: Table dia. 1500 mm | 3 rollers | Max feed ≤ 45 mm | 80–400 mesh | 16–24 t/h | Main motor 250 kW
+- PV-VM1700: Table dia. 1700 mm | 3 rollers | Max feed ≤ 50 mm | 80–400 mesh | 22–32 t/h | Main motor 315 kW
+- PV-VM2000: Table dia. 2000 mm | 3 rollers | Max feed ≤ 50 mm | 80–400 mesh | 30–45 t/h | Main motor 450 kW
+
+### 2.4 PV-VMX Ultrafine Series — Multi-Rotor Superfine Vertical Mills (325–2500 mesh, 5–20 t/h)
+URL: https://pulveron.com/products/pv-vmx/
+Features: Single-line high-capacity ultrafine vertical grinding with top-mounted multi-rotor dynamic classifier, high-chromium cast alloy roller tires and table liners for low iron pick-up, secondary PV-AC classification ready.
+Benchmark: Dry calcite / GCC (feed moisture ≤ 3%).
+
+- PV-VMX1100: Table dia. 1100 mm | 2–3 rollers | Max feed ≤ 15 mm | 325–2500 mesh (D97 45–5 μm) | 5–12 t/h | Main motor 250 kW
+- PV-VMX1300: Table dia. 1300 mm | 3 rollers | Max feed ≤ 15 mm | 325–2500 mesh (D97 45–5 μm) | 6–15 t/h | Main motor 280 kW
+- PV-VMX1500: Table dia. 1500 mm | 3 rollers | Max feed ≤ 20 mm | 325–2500 mesh (D97 45–5 μm) | 8–18 t/h | Main motor 355 kW
+- PV-VMX1700: Table dia. 1700 mm | 3 rollers | Max feed ≤ 20 mm | 325–2500 mesh (D97 45–5 μm) | 10–20 t/h | Main motor 450 kW
+
+### 2.5 Auxiliary Equipment & Turnkey Lines
+URL: https://pulveron.com/products/auxiliary/
+- PV-AC Dynamic Turbo Air Classifiers:
+  - PV-AC300: 1.5–6.0 t/h | D97 5–45 μm | Airflow 4,000–8,000 m³/h | Drive 15–22 kW | Matches PV-RM / PV-UM
+  - PV-AC600: 5.0–15.0 t/h | D97 5–45 μm | Airflow 12,000–22,000 m³/h | Drive 30–45 kW | Matches PV-UM / PV-VM
+  - PV-AC1000: 12.0–30.0 t/h | D97 5–45 μm | Airflow 28,000–55,000 m³/h | Drive 55–90 kW | Matches PV-VM / PV-VMX
+- PV-DC Negative-Pressure Pulse Jet Baghouse Collectors (0.6–1.0 m/min air-to-cloth ratio, 0.4–0.6 MPa pulse cleaning):
+  - PV-DC120: 5,000–7,200 m³/h | 120 m² filtration area | Matches PV-RM1000 / PV-UM80–90
+  - PV-DC280: 12,000–16,800 m³/h | 280 m² filtration area | Matches PV-RM1300–1500 / PV-UM100–125
+  - PV-DC560: 24,000–33,600 m³/h | 560 m² filtration area | Matches PV-RM1700 / PV-VM1300–1500
+  - PV-DC840: 36,000–50,400 m³/h | 840 m² filtration area | Matches PV-VM1700–2000 / PV-VMX1500–1700
+
+## 3. Manufacturing Base, Compliance Boundaries & Support
+URL: https://pulveron.com/about/
+- Heritage & Scale: Production base founded in 1973 in Xingyang, Zhengzhou, Henan, China; 3 manufacturing campuses; 150 Mu (100,000 m²); 400+ employees and engineers; 50+ patented technologies.
+- Certification Scope Notice: ISO 9001, ISO 14001, and ISO 45001 certificates cover the manufacturing and sales of ball mills and crushers at the production base. They are presented as factory management references only, not as dry grinding mill product certifications. No additional third-party regional product certifications are claimed.
+- Pre-Sales & After-Sales Support: Raw-material sizing, sample trial grinding prior to order lock, live video factory inspections, 12-month free warranty on core non-wear structural components, complimentary initial set of original factory wear parts with every main mill, 24–48h English engineering response, and long-term factory-direct supply of rollers, grinding rings, table liners, scrapers, classifier wheels, and filter bags.
+
+## 4. Technical Guides & URL Index
+- https://pulveron.com/
+- https://pulveron.com/products/
+- https://pulveron.com/products/pv-rm/
+- https://pulveron.com/products/pv-um/
+- https://pulveron.com/products/pv-vm/
+- https://pulveron.com/products/pv-vmx/
+- https://pulveron.com/products/auxiliary/
+- https://pulveron.com/solutions/
+- https://pulveron.com/about/
+- https://pulveron.com/cases/
+- https://pulveron.com/resources/
+- https://pulveron.com/resources/raymond-vs-ring-roller-vs-vertical-mill/
+- https://pulveron.com/resources/calcium-carbonate-ultrafine-grinding-guide/
+- https://pulveron.com/resources/sizing-pulse-baghouse-dry-grinding/
+- https://pulveron.com/contact/
+- https://pulveron.com/privacy/

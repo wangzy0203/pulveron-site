@@ -1,0 +1,269 @@
+/* Factory components are loaded on the home and factory routes only. */
+.plant-nav {
+  position:sticky; top:0; z-index:4; box-shadow:inset 0 -1px var(--line);
+  color:var(--alloy); font-size:clamp(14px,1.02vw,18px); font-weight:500
+}
+.plant-nav>div {
+  position:relative; margin:auto; width:min(1560px,100% - 2 * var(--gutter)); display:flex;
+  align-items:stretch; justify-content:space-between; gap:1.8em; overflow-x:auto;
+  overscroll-behavior-inline:contain; scrollbar-width:none
+}
+.plant-nav>div::-webkit-scrollbar {display:none}
+.plant-nav a {position:relative; display:flex; align-items:center; flex:none; min-height:62px; white-space:nowrap}
+.plant-nav a:focus-visible {outline-offset:-3px}
+.plant-nav a[aria-current] {color:var(--paper)}
+.plant-nav a::after {
+  content:""; position:absolute; inset:auto 0 0; height:2px; background:var(--bright);
+  clip-path:inset(0 100% 0 0); transition:clip-path .32s var(--ease)
+}
+.plant-nav a[aria-current]::after {clip-path:inset(0)}
+@media (hover:hover) {.plant-nav a:hover::after {clip-path:inset(0)}}
+@media (hover:none) {.plant-nav a:not([aria-current]):hover {color:inherit}}
+.factory {
+  --space:clamp(44px,4.3vw,84px); --gap:clamp(18px,1.75vw,36px);
+  --ink:var(--graphite); scroll-margin-top:42px
+}
+.factory:is(.dark,.graphite) {--ink:var(--alloy)}
+.factory p,.factory figcaption {color:var(--ink)}
+.factory .heading {align-items:center; gap:5vw}
+.factory .heading h2:only-child {max-width:19em}
+.factory .actions {gap:22px clamp(28px,3.4vw,64px); margin-top:var(--space)}
+.factory .actions .button {background:var(--bright); color:var(--coal)}
+.factory .actions .button:hover {background:var(--stone)}
+.factory .text-link {border-bottom:1px solid var(--line); padding-block:12px}
+.factory .text-link:hover {border-bottom-color:currentColor}
+
+/* The headline and the two introductory paragraphs share the first row. */
+.factory#heritage {padding-top:clamp(56px,5vw,100px)}
+.factory .plant-intro {display:grid; grid-template-columns:1fr 1.04fr; gap:5vw; align-items:center}
+.factory .plant-intro h1 {font-size:clamp(52px,4.55vw,88px); line-height:1.04}
+.factory .plant-intro .brow {
+  color:var(--bright); font-size:clamp(12px,.83vw,16px); line-height:1.55;
+  letter-spacing:.095em; margin-bottom:1.65em
+}
+.factory .plant-intro p+p {margin-top:1em}
+.factory .plant-stats {
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); margin:var(--space) 0;
+  padding:clamp(26px,2.2vw,42px) 0; border-block:1px solid var(--line)
+}
+.factory .plant-stats>div {display:flex; flex-direction:column-reverse; justify-content:flex-end; padding-inline:1.2vw}
+.factory .plant-stats>div+div {border-left:1px solid var(--line)}
+.factory .plant-stats>div:first-child {padding-left:0}
+.factory .plant-stats>div:last-child {padding-right:0}
+.factory .plant-stats dt {font-size:clamp(13px,.98vw,18px); line-height:1.4; color:var(--alloy); text-wrap:pretty}
+.factory .plant-stats dd {
+  margin-bottom:12px; white-space:nowrap; letter-spacing:-.045em;
+  font:400 clamp(31px,2.72vw,47px)/1.07 var(--serif); font-variant-numeric:lining-nums
+}
+.factory .plant-stats small {font-size:.54em; letter-spacing:-.025em}
+
+/* Fixed image boxes prevent late layout changes during lazy loading. */
+.factory .plant-photos {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:calc(var(--gap) * 1.48) var(--gap)}
+.factory .plant-photos .photo {aspect-ratio:1.5}
+.factory .plant-photos figcaption {
+  display:flex; gap:12px; font-size:clamp(14px,1.03vw,18px); line-height:1.48; margin-top:14px; text-wrap:pretty
+}
+.factory .plant-photos figcaption::before {
+  content:""; flex:none; width:19px; height:2px; margin-top:.65em; background:var(--accent,var(--copper))
+}
+.factory :is(.showcase,.campuses) {grid-template-columns:repeat(2,minmax(0,1fr))}
+.factory .showcase .photo {aspect-ratio:1.88}
+.factory .campuses .photo {aspect-ratio:1.79}
+.factory .workshop {grid-template-columns:repeat(6,minmax(0,1fr)); margin-top:var(--space)}
+.factory .workshop figure {grid-column:span 2}
+.factory .workshop figure:nth-child(-n+2) {grid-column:span 3}
+.factory .workshop figure:nth-child(-n+2) .photo {aspect-ratio:1.73}
+.factory .machining {margin-top:var(--space); padding-top:var(--space); border-top:1px solid var(--edge)}
+.factory .machining figure:nth-child(3) img {object-position:50% 68%}
+.factory .dispatch {margin-top:var(--space)}
+.factory .dispatch .photo {aspect-ratio:1.6}
+
+/* Shared process and commitment panels. */
+.factory .plant-features {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(28px,2.8vw,60px) clamp(36px,4vw,84px)
+}
+.factory .plant-features:is(.packing,.stages) {grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:3vw}
+.factory .plant-features article {position:relative; border-top:1px solid var(--edge); padding-top:1.75em}
+.factory .plant-features article::before {
+  content:""; position:absolute; inset:-1px auto auto 0; width:34px; height:2px;
+  background:var(--accent,var(--copper))
+}
+.factory .plant-features h3 {line-height:1.17; letter-spacing:-.027em; text-wrap:balance; hyphens:none}
+.factory .plant-features h3 span {
+  display:block; font:600 clamp(13px,.97vw,18px)/1.3 'Avenir Next',system-ui,sans-serif;
+  letter-spacing:.085em; color:var(--accent,var(--copper)); margin-bottom:.85em
+}
+.factory .plant-features p {font-size:.97em; margin-top:.85em}
+.factory .support-grid {margin-top:calc(var(--space) * 1.18)}
+.factory :is(.stages,.packing) h3 {font-size:clamp(23px,1.83vw,34px)}
+.factory .plant-history {margin-top:calc(var(--space) * 1.3)}
+.factory .plant-history h2 {max-width:18em}
+.factory :is(.plant-history ol,.plant-progress) {display:grid; padding:0; list-style:none; margin-top:var(--space)}
+.factory .plant-history ol {grid-template-columns:.85fr 1fr .94fr 1.28fr 1fr}
+.factory :is(.plant-history,.plant-progress) li {border-top:1px solid var(--line); padding:28px 1.7vw 0 0; position:relative}
+.factory :is(.plant-history,.plant-progress) li:last-child {padding-right:0}
+.factory :is(.plant-history,.plant-progress) li::before {
+  content:""; position:absolute; width:9px; height:9px; top:-5px; left:0; background:var(--bright)
+}
+.factory .plant-history span {display:block; color:var(--bright); font:400 clamp(26px,2.05vw,38px)/1.12 var(--serif); letter-spacing:-.03em}
+.factory .plant-history h3 {font:600 clamp(16px,1.14vw,21px)/1.4 'Avenir Next',system-ui,sans-serif; letter-spacing:0; margin-top:1em; text-wrap:pretty}
+.factory .plant-history p {font-size:clamp(14px,1.02vw,18px); margin-top:.65em}
+
+.factory .gates {gap:1px; border:1px solid var(--line); background:var(--line)}
+.factory .gates article {border:0; padding:clamp(26px,2.75vw,56px); background:var(--graphite)}
+.factory .gates article::before {display:none}
+.factory .plant-progress {grid-template-columns:repeat(4,minmax(0,1fr)); font-size:.97em}
+.factory .plant-progress li {border-color:var(--bright); padding-right:3.5vw}
+.factory .plant-progress strong {display:block; margin-bottom:.45em; color:var(--alloy)}
+.factory .inspection {margin-top:var(--space); border:1px solid var(--bright); padding:1.65em 2em; color:var(--paper)}
+.factory .inspection strong {margin-right:.32em; color:var(--stone)}
+
+/* Each category pairs its original scope with a separate grid of previews. */
+.factory .archive {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.18fr); align-items:start;
+  gap:4vw; padding-block:var(--space); border-top:2px solid var(--stone)
+}
+.factory .archive.iso {grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); align-items:center}
+.factory .archive:last-child {padding-bottom:0}
+.factory .archive h3 {font-size:clamp(26px,2.12vw,40px); line-height:1.16; text-wrap:pretty}
+.factory .archive p {font-size:.96em}
+.factory .archive .scope {background:var(--stone); padding:1.35em 1.55em; border-left:3px solid var(--copper); margin-bottom:0}
+.factory .scope strong {display:block; color:var(--copper); font-size:1.08em; margin-bottom:.3em}
+.factory .records {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px var(--gap);
+  pointer-events:none; user-select:none; -webkit-user-select:none; -webkit-user-drag:none
+}
+.factory .patents .records {grid-template-columns:repeat(4,minmax(0,1fr))}
+.factory .records figure {text-align:center; display:grid; grid-template-rows:160px auto; align-items:center}
+.factory .records img {
+  margin:auto; width:auto; height:auto; max-width:min(100%,112px); max-height:160px;
+  pointer-events:none; user-select:none; -webkit-user-select:none; -webkit-user-drag:none;
+  box-shadow:0 1px 6px rgb(30 34 38/.14)
+}
+.factory .honors .records figure {grid-template-rows:104px auto}
+.factory .honors .records img {max-height:104px}
+.factory .records figcaption {
+  font-size:clamp(13px,.95vw,17px); line-height:1.43; max-width:18em;
+  margin:13px auto 0; align-self:start; text-wrap:balance; overflow-wrap:anywhere
+}
+
+/* The parts comparison scrolls inside its own region on narrow screens. */
+.factory #parts-heading {margin:calc(var(--space) * 1.3) 0 1em}
+.factory .parts {overflow-x:auto; overscroll-behavior-inline:contain; scrollbar-color:var(--bright) var(--graphite)}
+.factory .parts table {display:table; min-width:640px; border-spacing:0; border-collapse:separate; color:var(--alloy)}
+.factory .parts thead {display:table-header-group; position:static; width:auto; height:auto; clip-path:none; overflow:visible}
+.factory .parts tbody {display:table-row-group}
+.factory .parts tr {display:table-row}
+.factory .parts :is(td,th) {display:table-cell; text-align:left; padding:1.25em 1.35em; margin:0}
+.factory .parts td::before {content:none}
+.factory .parts tbody th {color:var(--stone); white-space:nowrap}
+.factory .plant-tour {margin-top:calc(1.4 * var(--space)); padding-top:var(--space); border-top:1px solid var(--bright); text-align:center}
+.factory .plant-tour h2 {max-width:19em; margin-inline:auto}
+.factory .plant-tour .actions {justify-content:center; margin-top:2.4em}
+
+@media (min-width:1231px) {
+  .factory .plant-features:is(.packing,.stages) {row-gap:0}
+  .factory :is(.packing,.stages) article {grid-row:span 2; display:grid; grid-template-rows:subgrid}
+  .factory .stages article:nth-child(n+4) {margin-top:2.8vw}
+  .factory .plant-history h3 {min-height:2.8em; max-width:13em}
+}
+
+@media (max-width:1230px) {
+  .plant-nav>div {width:100%; padding-inline:var(--gutter); gap:30px}
+  .factory .plant-intro {grid-template-columns:.88fr 1.12fr; gap:4vw}
+  .factory .plant-stats {grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:32px}
+  .factory .plant-stats>div {padding-inline:2.25vw}
+  .factory .plant-stats>div:nth-child(3n+1) {border:none; padding-left:0}
+  .factory .plant-history ol {grid-template-columns:1fr}
+  .factory .plant-history li {
+    border:0; border-left:1px solid var(--line); display:grid; align-items:start;
+    grid-template-columns:1fr 1.55fr 3fr; gap:2.6vw; padding:0 0 32px 28px
+  }
+  .factory .plant-history li::before {left:-5px; top:10px}
+  .factory .plant-history li:last-child {border-color:transparent; padding-bottom:0}
+  .factory .plant-history :is(h3,p) {margin:0}
+  .factory .plant-history span {font-size:24px}
+  .factory .plant-features.stages {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .factory .archive,.factory .archive.iso {grid-template-columns:1fr; gap:32px}
+  .factory .archive p {max-width:50em}
+  .factory .archive .scope {max-width:none}
+  .factory .iso .records {max-width:680px; margin:auto; width:100%}
+}
+@media (max-width:960px) {
+  .plant-nav a {min-height:52px}
+  .factory {scroll-margin-top:32px}
+  .factory .plant-intro {display:block}
+  .factory .plant-intro h1 {max-width:15em; font-size:clamp(38px,6.8vw,55px); margin-bottom:.6em}
+  .factory .plant-intro .brow {margin-bottom:18px}
+  .factory .heading {gap:22px}
+  .factory .plant-features.packing {grid-template-columns:1fr}
+  .factory .plant-history li {grid-template-columns:1fr 2.8fr; gap:8px 24px}
+  .factory .plant-history p {grid-column:2; font-size:15px}
+  .factory .plant-history h3 {margin-top:3px}
+  .factory .parts th:first-child {position:sticky; left:0; background:var(--graphite); border-right:1px solid var(--line)}
+  .factory .parts :is(td,th) {padding:1em}
+  .factory .actions {gap:16px 30px}
+  .factory .plant-features h3 {font-size:24px}
+}
+@media (min-width:691px) and (max-width:900px) {
+  .factory .plant-photos figcaption::before {display:none}
+  .factory .plant-stats dd {font-size:32px}
+  .factory .actions .button {flex:0 0 100%}
+  .factory .machining {grid-template-columns:1fr 1fr}
+}
+@media (max-width:690px) {
+  .plant-nav {font-size:13px}
+  .plant-nav>div {gap:22px; padding-right:9vw; mask-image:linear-gradient(to right,transparent,#000 5%,#000 94%,transparent)}
+  .factory {--space:36px; --gap:18px}
+  .factory#heritage {padding-top:40px}
+  .factory .plant-intro h1 {line-height:1.08; font-size:clamp(35px,9.6vw,50px)}
+  .factory .plant-intro .brow {font-size:11px; max-width:30em; letter-spacing:.08em}
+  .factory .plant-stats {grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 16px; padding-block:26px}
+  .factory .plant-stats>div,.factory .plant-stats>div+div {border:0; padding:0}
+  .factory .plant-stats dt {font-size:13px}
+  .factory .plant-stats dd {font-size:clamp(26px,7.8vw,36px); margin-bottom:8px}
+  .factory .plant-photos,.factory .plant-features,.factory .plant-features.stages {grid-template-columns:minmax(0,1fr); gap:28px}
+  .factory .workshop figure:nth-child(n) {grid-column:auto}
+  .factory .workshop figure:nth-child(-n+2) .photo,.factory .showcase .photo {aspect-ratio:1.5}
+  .factory .showcase figure:first-child .photo {aspect-ratio:1.79}
+  .factory .plant-photos figcaption {margin-top:12px; gap:10px}
+  .factory .plant-photos figcaption::before {width:14px}
+  .factory .plant-history li {display:block; padding-left:22px}
+  .factory .plant-history h3 {font-size:17px; margin-block:10px 8px}
+  .factory .plant-history span {font-size:27px}
+  .factory .plant-features article {padding-top:22px}
+  .factory .plant-features h3 span {margin-bottom:10px}
+  .factory .plant-features p {margin-top:12px}
+  .factory .gates {gap:1px}
+  .factory .gates article {padding:23px}
+  .factory .plant-progress {grid-template-columns:1fr; margin-left:5px}
+  .factory .plant-progress li {border:0; border-left:1px solid var(--bright); padding:0 0 24px 22px}
+  .factory .plant-progress li:last-child {border-color:transparent; padding-bottom:0}
+  .factory .plant-progress li::before {left:-5px; top:7px}
+  .factory .plant-progress strong {margin-bottom:0}
+  .factory .inspection,.factory .archive .scope {padding:1.25em}
+  .factory .inspection strong {display:block; margin:0 0 8px}
+  .factory .archive h3 {font-size:24px}
+  .factory .records,.factory .patents .records {grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 14px}
+  .factory .iso .records {grid-template-columns:1fr; gap:16px}
+  .factory .iso .records figure {grid-template-columns:100px 1fr; grid-template-rows:auto; gap:20px; text-align:left}
+  .factory .iso .records img {width:92px}
+  .factory .iso figcaption {margin:0; align-self:center; font-size:15px; text-wrap:pretty}
+  .factory .parts table {table-layout:fixed; min-width:min(568px,200% - 112px); font-size:14px}
+  .factory .parts th:first-child {width:112px; white-space:normal; text-wrap:balance; hyphens:none}
+  .factory .parts :is(td,th) {padding:1em .8em; vertical-align:top}
+  .factory .parts::after {
+    content:""; position:sticky; left:0; display:block; height:3px; margin-top:9px;
+    background:linear-gradient(to right,var(--bright),var(--bright)) 0 0 / var(--thumb,100%) 100% no-repeat var(--line);
+    background-position-x:var(--position,0%); opacity:var(--overflow,0)
+  }
+  .factory .plant-tour {text-align:left}
+  .factory .actions {align-items:stretch; flex-direction:column; text-align:left; gap:4px}
+  .factory .actions a {width:100%; justify-content:space-between; gap:12px; padding:15px 0; text-wrap:balance}
+  .factory .actions .button {padding-inline:18px}
+}
+@media print {
+  .plant-nav {position:static}
+  .factory .parts table {min-width:0}
+}

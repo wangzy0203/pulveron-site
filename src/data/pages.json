@@ -1,0 +1,142 @@
+{
+  "ui": {
+    "missing": "Please enter your name, work email, and project requirements before submitting.",
+    "emailInvalid": "Please enter a valid work email address so our engineers can reply.",
+    "sending": "Sending inquiry...",
+    "failed": "Your inquiry was not sent because the form endpoint is unavailable in this preview or did not respond. Please email sales@pulveron.com or message WhatsApp +86 175 0399 6333 directly.",
+    "sent": "Thank you. Your inquiry has been received. Our engineering team will reply within 24–48 hours.",
+    "selected": "Pre-selected from your previous page: {context}.",
+    "prompt": "Select an equipment series or mineral solution",
+    "general": "Hello PULVERON engineering team, I would like information on your dry mineral grinding systems.",
+    "specific": "Hello PULVERON engineering team, I would like specifications and a proposal for {context}.",
+    "open": "Open navigation menu",
+    "close": "Close navigation menu",
+    "primary": "Primary navigation",
+    "mobile": "Mobile navigation",
+    "crumb": "Breadcrumb",
+    "anchors": "Factory page sections",
+    "rail": "Direct contact options",
+    "skip": "Skip to main content",
+    "qrWeb": "QR code linking to pulveron.com",
+    "qrChat": "QR code linking to PULVERON WhatsApp +86 175 0399 6333"
+  },
+  "pages": [
+    {
+      "path": "/",
+      "h1": "Dry Grinding Built for Tonnage.",
+      "title": "PULVERON | Industrial Dry Mineral Grinding Systems",
+      "description": "Industrial vertical roller mills, European Raymond mills, and ring-roller ultrafine mills engineered for continuous 80 to 2500 mesh dry mineral production.",
+      "type": "Organization"
+    },
+    {
+      "path": "/products/",
+      "h1": "Dry Mineral Grinding & Classification Equipment",
+      "title": "Dry Grinding Mills & Classifiers | PULVERON",
+      "description": "Compare PULVERON PV-RM Raymond mills, PV-UM ultrafine ring-roller mills, PV-VM and PV-VMX vertical mills, air classifiers, and pulse baghouse collectors.",
+      "type": "WebPage"
+    },
+    {
+      "path": "/products/pv-rm/",
+      "h1": "PV-RM European Raymond Mills",
+      "title": "PV-RM European Raymond Mills (80–400 Mesh) | PULVERON",
+      "description": "PV-RM1000 to PV-RM1700 upgraded pendulum Raymond mills deliver 1.5 to 25 t/h of 80 to 400 mesh limestone, calcite, barite, and dolomite powder.",
+      "type": "WebPage"
+    },
+    {
+      "path": "/products/pv-um/",
+      "h1": "PV-UM Ring-Roller Ultrafine Mills",
+      "title": "PV-UM Ring-Roller Ultrafine Mills | PULVERON",
+      "description": "PV-UM80 to PV-UM125 multi-tier ring-roller micro-powder mills grind calcite, GCC, talc, and kaolin from 325 to 2500 mesh at 0.8 to 10 t/h.",
+      "type": "WebPage"
+    },
+    {
+      "path": "/products/pv-vm/",
+      "h1": "PV-VM Industrial Vertical Roller Mills",
+      "title": "PV-VM Industrial Vertical Roller Mills | PULVERON",
+      "description": "PV-VM1300 to PV-VM2000 vertical roller mills combine hydraulic bed grinding, air classification, and optional hot-air drying at 10 to 45 t/h.",
+      "type": "WebPage"
+    },
+    {
+      "path": "/products/pv-vmx/",
+      "h1": "PV-VMX Ultrafine Vertical Roller Mills",
+      "title": "PV-VMX Ultrafine Vertical Roller Mills | PULVERON",
+      "description": "PV-VMX1100 to PV-VMX1700 multi-rotor superfine vertical roller mills produce 5 to 20 t/h of 325 to 2500 mesh calcium carbonate and white mineral fillers.",
+      "type": "WebPage"
+    },
+    {
+      "path": "/products/auxiliary/",
+      "h1": "Air Classifiers, Pulse Baghouses & Turnkey Integration",
+      "title": "Air Classifiers & Pulse Baghouses | PULVERON",
+      "description": "Matched PV-AC dynamic turbo air classifiers, PV-DC pulse-jet baghouse dust collectors, PLC control panels, and complete turnkey dry grinding lines.",
+      "type": "WebPage"
+    },
+    {
+      "path": "/solutions/",
+      "h1": "Dry Non-Metallic Mineral Grinding Solutions",
+      "title": "Non-Metallic Mineral Grinding Solutions | PULVERON",
+      "description": "Dedicated dry grinding configurations for limestone, calcite, ground calcium carbonate (GCC), dolomite, barite, talc, gypsum, and kaolin plants.",
+      "type": "WebPage"
+    },
+    {
+      "path": "/about/",
+      "h1": "Heavy-Duty Manufacturing Built for Continuous Grinding",
+      "title": "Manufacturing Base, Quality & Service | PULVERON",
+      "description": "Explore our 1973 three-campus manufacturing base (100,000 m², 400+ staff): 6-step fabrication, 4-stage QC, archived patents, export crating, and 12-month warranty.",
+      "type": "WebPage"
+    },
+    {
+      "path": "/cases/",
+      "h1": "Field Installations & Heavy Export Logistics",
+      "title": "Dry Grinding Plant Field Installations | PULVERON",
+      "description": "Review indoor and outdoor PV-VM vertical mills, PV-RM European Raymond mills, PV-UM ultrafine grinding workshops, and heavy export dispatch logistics.",
+      "type": "WebPage"
+    },
+    {
+      "path": "/resources/",
+      "h1": "Engineering Guides, FAQ & 2026 Catalog",
+      "title": "Technical Guides, FAQ & 2026 Catalog | PULVERON",
+      "description": "Download the PULVERON 2026 English product catalog PDF, read dry mineral grinding engineering guides, and review common selection and maintenance questions.",
+      "type": "FAQPage"
+    },
+    {
+      "path": "/resources/raymond-vs-ring-roller-vs-vertical-mill/",
+      "h1": "How to Choose Between Raymond, Ring-Roller, and Vertical Roller Mills",
+      "title": "Raymond vs Ring-Roller vs Vertical Mill Guide | PULVERON",
+      "description": "Compare European Raymond mills, ring-roller ultrafine mills, and vertical roller mills by target mesh, hourly tonnage, moisture tolerance, and plant power.",
+      "type": "Article"
+    },
+    {
+      "path": "/resources/calcium-carbonate-ultrafine-grinding-guide/",
+      "h1": "Dry Ultrafine Calcium Carbonate (GCC) Grinding: Controlling D97, Moisture, and Whiteness",
+      "title": "Ultrafine Calcium Carbonate Grinding Guide | PULVERON",
+      "description": "Engineering checklist for 325 to 2500 mesh dry ground calcium carbonate (GCC) plants covering D97 classification, feed moisture control, and whiteness protection.",
+      "type": "Article"
+    },
+    {
+      "path": "/resources/sizing-pulse-baghouse-dry-grinding/",
+      "h1": "Sizing Pulse Jet Baghouse Dust Collectors for Dry Mineral Grinding Lines",
+      "title": "Pulse Baghouse Sizing for Dry Grinding Mills | PULVERON",
+      "description": "How to calculate pulse jet baghouse airflow, 0.6 to 1.0 m/min air-to-cloth ratios, and filter media for clean negative-pressure mineral grinding lines.",
+      "type": "Article"
+    },
+    {
+      "path": "/contact/",
+      "h1": "Request a Mill Sizing & Line Proposal",
+      "title": "Contact & Mill Line Inquiry | PULVERON",
+      "description": "Contact PULVERON engineering for dry grinding mill sizing, raw-material trial grinding, 2026 catalog access, and quotations within 24 to 48 hours.",
+      "type": "WebPage"
+    },
+    {
+      "path": "/privacy/",
+      "h1": "Privacy Policy",
+      "title": "Privacy Policy | PULVERON",
+      "description": "Learn how PULVERON Industrial Grinding Equipment collects, uses, and protects inquiry data, analytics cookies, and technical correspondence on pulveron.com.",
+      "type": "WebPage"
+    },
+    {
+      "path": "/404.html",
+      "h1": "Page Not Found",
+      "title": "Page Not Found | PULVERON"
+    }
+  ]
+}

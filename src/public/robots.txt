@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pulveron.com/sitemap.xml
