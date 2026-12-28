@@ -73,64 +73,84 @@
 
   const form=one('#inquiry')
   if (form) {
-    const fields=form.elements, select=fields.equipment, hint=one('#prefill')
-    const categories=new Map(Array.from(select.options,option=>[option,option.value]))
-    const original=one('.connect a').href
+    const fields=form.elements
+    fields.form_loaded_at.value=Date.now()
+    fields.page_url.value=one('link[rel=canonical]').href
+    fields.page_lang.value=document.documentElement.lang
+
+    // Never send a raw URL parameter or form field to analytics or WhatsApp.
+    const contexts=JSON.parse(form.dataset.contexts)
     const params=new URLSearchParams(location.search)
-    // Only approved options may become a context or a tracking label.
-    const match=Array.from(select.options).find(o => {
-      const value=params.get(o.dataset.param)
-      return value && (o.value===value || o.dataset.tag===value)
-    })
-    function setSelection() {
-      const o=select.selectedOptions[0]
-      setContext(o.dataset.tag||'',o.dataset.wa||original,'#inquiry')
-      hint.hidden=o!==match
-      hint.textContent=hint.hidden?'':hint.dataset.prefix+o.value+hint.dataset.suffix
+    let context, product=''
+    for (const key of ['equipment','model','solution']) {
+      const value=params.get(key)?.trim()
+      if (!value) continue
+      const kind=key==='solution'?'solution':'model'
+      context=contexts.find(c=>c.key===kind && [c.name,c.tag,...c.aliases].some(s=>s.toLowerCase()===value.toLowerCase()))
+      if (context) {
+        product=value
+        break
+      }
     }
-    if (match) {
-      if (params.get(match.dataset.param)===match.dataset.tag) match.value=match.textContent=match.dataset.tag
-      select.value=match.value
+    if (!context) {
+      const previous=document.referrer ? new URL(document.referrer) : null
+      context=contexts.find(c=>c.tag===body.dataset.context ||
+        (c.path && previous?.origin===location.origin && c.path===previous.pathname))
+      product=context?.name || ''
     }
-    setSelection()
-    select.addEventListener('change',setSelection)
+    fields.inferred_product.value=product
+    setContext(context?.tag||'',context?.wa||one('.connect a').href,'#inquiry')
+    const equipmentSeries=context?.name || 'general'
     const submit=one('[type=submit]',form)
+    const label=one('[data-sending]',submit), idle=label.textContent
+    const contacts=[fields.email,fields.whatsapp]
     const feedback=state=>{
       all('[data-state]',form).forEach(el => {el.hidden=el.dataset.state!==state})
-      if (state && state!=='sending') one('[role=status]',form).scrollIntoView({block:'nearest'})
+      if (state) one('[role=status]',form).scrollIntoView({block:'nearest'})
     }
     form.addEventListener('input',event => {
-      event.target.removeAttribute('aria-invalid')
+      if (contacts.includes(event.target)) contacts.forEach(f=>f.removeAttribute('aria-invalid'))
       if (!submit.disabled) feedback('')
     })
     form.addEventListener('submit',async event=>{
       event.preventDefault()
       if (submit.disabled) return
-      const required=all('[required]',form)
-      const missing=required.filter(f=>!f.value.trim())
-      const invalid=missing.length ? missing : fields.email.validity.valid ? [] : [fields.email]
-      required.forEach(f=>f.setAttribute('aria-invalid',String(invalid.includes(f))))
+      const email=fields.email.value.trim(), phone=fields.whatsapp.value.trim()
+      const invalid=[]
+      if (!email && !phone) invalid.push(...contacts)
+      if (email && (!fields.email.validity.valid || !/@[^@]+\.[^@]+$/.test(email) ||
+          email.split('@')[0].length>64 || /^\.|\.@|\.\./.test(email))) invalid.push(fields.email)
+      if (phone && (!/^\+?[0-9 ().-]+$/.test(phone) || phone.replace(/\D/g,'').length<6)) invalid.push(fields.whatsapp)
+      contacts.forEach(f=>f.setAttribute('aria-invalid',String(invalid.includes(f))))
       if (invalid.length) {
-        feedback(missing.length?'missing':'emailInvalid')
-        invalid[0].focus()
-        return
+        feedback('validation_error')
+        return invalid[0].focus()
       }
-      if (!production) return feedback('failed')
+      if (!production) return feedback('fallback_error')
+      const payload=new FormData(form)
       submit.disabled=true
-      feedback('sending')
-      const equipmentSeries=categories.get(select.selectedOptions[0]) || 'general'
+      label.textContent=label.dataset.sending
+      feedback('')
       try {
-        const response=await fetch(form.action, {method:'POST',body:new FormData(form),headers:{Accept:'application/json'},
+        const response=await fetch(form.action, {method:'POST',body:payload,headers:{Accept:'application/json'},
           mode:'same-origin',redirect:'error',signal:AbortSignal.timeout(15000)})
-        const data=!response.redirected && response.status===200 && await response.json()
-        if (!data || data.ok!==true || data.success!==true) return feedback('failed')
+        if (response.redirected) return feedback('fallback_error')
+        if (response.status===429) return feedback('rate_limit_error')
+        const data=await response.json()
+        if (response.status===422) {
+          if (data?.error!=='fast_submit_retry') return feedback('validation_error')
+          if (Number.isSafeInteger(data.retry_from_ms)) fields.form_loaded_at.value=data.retry_from_ms
+          return feedback('fast_submit_retry')
+        }
+        if (response.status!==200 || data?.ok!==true) return feedback('fallback_error')
       } catch {
-        return feedback('failed')
+        return feedback('fallback_error')
       } finally {
         submit.disabled=false
+        label.textContent=idle
       }
-      feedback('sent')
-      if (typeof window.gtag==='function') {
+      feedback('success_message')
+      if (!payload.get('website') && typeof window.gtag==='function') {
         window.gtag('event','generate_lead',{event_category:'inquiry',equipment_series:equipmentSeries})
       }
     })
@@ -152,7 +172,12 @@
     window.dataLayer=window.dataLayer||[]
     window.gtag=function(){window.dataLayer.push(arguments)}
     window.gtag('js',new Date())
-    window.gtag('config',ga,{allow_google_signals:false,allow_ad_personalization_signals:false})
+    const config={allow_google_signals:false,allow_ad_personalization_signals:false}
+    if (form) {
+      config.page_location=one('link[rel=canonical]').href
+      config.page_referrer=document.referrer ? new URL(document.referrer).origin : ''
+    }
+    window.gtag('config',ga,config)
     load('https://www.googletagmanager.com/gtag/js?id='+ga)
   }
   if (enableClarity) {

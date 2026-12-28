@@ -12,7 +12,7 @@ body {font:400 clamp(16px,1.16vw,20px)/1.58 'Avenir Next',system-ui,sans-serif; 
 main {background:var(--paper)}
 img,svg {display:block; max-width:100%}
 img {height:auto; width:100%}
-button,input,select,textarea {font:inherit; color:inherit}
+button,input,textarea {font:inherit; color:inherit}
 button {padding:0; background:none; border:0; cursor:pointer}
 a {color:inherit; text-decoration:none; transition:color .22s}
 a:hover {color:var(--accent,var(--copper))}
@@ -222,22 +222,17 @@ form {min-width:0; padding:clamp(26px,3vw,60px); background:var(--paper); border
 .fields {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.4em; margin-bottom:1.8em}
 label {display:block; font-size:.92em; font-weight:600}
 .wide {grid-column:1/-1}
-input,select,textarea {display:block; width:100%; margin-top:.5em; font-size:16px; font-weight:400; background:white; border:1px solid #9da4a9; border-radius:1px; padding:11px; min-width:0}
+input:not([type=hidden]),textarea {display:block; width:100%; margin-top:.5em; font-size:16px; font-weight:400; background:white; border:1px solid #9da4a9; border-radius:1px; padding:11px; min-width:0}
 textarea {resize:vertical}
-@supports (appearance:base-select) {
-  select,select::picker(select) {appearance:base-select}
-  select {white-space:normal; align-items:center; display:flex; gap:.55em}
-  select::picker(select) {max-width:calc(100vw - 30px); background:white; color:var(--coal); border:1px solid var(--alloy)}
-  option {padding:.8em 1em; white-space:normal; border-bottom:1px solid var(--stone)}
-  option:checked {background:var(--stone)}
-}
-[aria-invalid=true] {border-color:#a5331a}
-#prefill:not([hidden]) {display:block; margin-top:.55em; font-weight:500; color:var(--sub)}
+input::placeholder,textarea::placeholder {color:#626b73; opacity:1}
+#contact-hint,.notice {font-size:.88em; line-height:1.5}
+#contact-hint {margin-top:-.8em}
+input[aria-invalid=true] {border-color:#a5331a}
 button:disabled {opacity:.65; cursor:wait}
-.notice {font-size:.85em; margin-top:1.3em}
-[data-state] {padding:1em; color:#90290e; background:#fff1ed; border-left:3px solid; margin-top:1.25em; font-size:.95em}
-[data-state=sent] {color:#23593a; background:#f1f6f0}
-[data-state=sending] {color:var(--coal); background:var(--stone)}
+.notice {margin-top:1.15em}
+[data-state] {overflow-wrap:anywhere; padding:1em; color:#90290e; background:#fff1ed; border-left:3px solid; margin-top:1.25em; font-size:.95em}
+[data-state] a {display:inline-block; max-width:100%}
+[data-state=success_message] {color:#23593a; background:#f1f6f0}
 
 html.locked {overflow:hidden}
 #drawer {position:fixed; inset:0 0 0 auto; height:100dvh; max-height:none; width:min(88vw,420px); max-width:none; margin:0; padding:0 6vw 3rem; border:0; opacity:0; transform:translateX(100%); transition:transform .22s ease-in,opacity .22s,overlay .22s allow-discrete,display .22s allow-discrete}
@@ -272,14 +267,19 @@ html.locked {overflow:hidden}
   .items {column-gap:2.8vw}
   .item {grid-template-columns:29% 1fr}
   .item h2 {font-size:24px}
-  .contact {grid-template-columns:.9fr 1.1fr; gap:3vw}
-  .fields {grid-template-columns:1fr}
+  .contact {grid-template-columns:minmax(0,1fr) max(452px,54%); gap:3vw}
+  .contact form {padding-inline:20px}
   .direct dl {display:block}
   .direct dd {margin-bottom:.65em}
   th,td {padding:.9em .6em}
   table {font-size:13px}
   .lead p {max-width:21em}
   .mast {padding-inline:5vw}
+}
+@media (min-width:961px) and (max-width:1365px) {
+  .fields {column-gap:14px; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+  .fields input {padding-inline:8px}
+  .fields input::placeholder {font-size:14px}
 }
 @media (max-width:960px) {
   :root {--gutter:6vw; --bar:calc(64px + env(safe-area-inset-bottom,0px))}
@@ -401,10 +401,16 @@ html.locked {overflow:hidden}
   .decision span {grid-row:2}
   .contact {gap:46px}
   form {padding:24px 18px}
-  .fields {gap:18px}
+  .fields {gap:16px; margin-bottom:20px}
+  [data-state] {padding:.75em; margin-top:.9em; line-height:1.45}
+  .notice {margin-top:.9em}
+  #contact-hint {margin-top:-.45em}
   form .button {width:100%; padding-inline:12px}
   .codes {justify-content:center}
   .direct dl {display:grid; gap:12px; font-size:14px}
+}
+@media (min-width:376px) and (max-width:690px) {
+  .fields textarea {height:calc(3lh + 24px)}
 }
 @media (max-width:375px) {
   .direct dl {display:block}
