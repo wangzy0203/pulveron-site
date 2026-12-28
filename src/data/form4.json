@@ -1,0 +1,19 @@
+{
+  "name_label": "Name (Optional)",
+  "name_placeholder": "Your name",
+  "email_label": "Email",
+  "email_placeholder": "name@company.com",
+  "whatsapp_label": "WhatsApp / Phone",
+  "whatsapp_placeholder": "+Country code & number",
+  "contact_hint": "Enter either Email or WhatsApp / Phone (at least one is required).",
+  "message_label": "Message (Optional)",
+  "message_placeholder": "Share the grinding mill model, mineral material, target fineness, or output if known.",
+  "submit_button": "Send Inquiry",
+  "submitting_button": "Sending...",
+  "success_message": "Inquiry sent. Our engineering team has received your inquiry and will reply within 24–48 hours.",
+  "validation_error": "Please enter a valid Email or a WhatsApp / Phone number so we can reply.",
+  "fast_submit_retry": "Please wait a second and click Send again to confirm your request.",
+  "fallback_error": "We could not submit the form right now. Please email sales@pulveron.com or message us on WhatsApp at +86 175 0399 6333.",
+  "rate_limit_error": "Too many submissions from this connection. Please wait a few minutes or contact sales@pulveron.com or WhatsApp +86 175 0399 6333.",
+  "privacy_note": "We use your contact details only to respond to your inquiry."
+}

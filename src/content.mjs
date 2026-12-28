@@ -14,6 +14,7 @@ function locked(name, hash) {
 const content = locked('fields.json','3e57676886d08c29add0b42f864dcd192f45f771f5c776867cf603055cf39939')
 const factory = locked('factory.json','e6b0b9da09bdbe8df2229cb52405ce974809df02c1ed1ae5492dd752fd42196c')
 export const {pages,ui} = locked('pages.json','ab14146d657921f52ddb93c4623150284f368b92036474085927a759e4ae1e30')
+export const formCopy = locked('form4.json','49b5bb27ca6ec1761f79d52cccae4b72ed16449602e03c5ec43ce918f0c92cf0')
 export const factoryMedia = JSON.parse(data('factory-media.json'))
 export const factoryLine = n => factory.prose[n]
 export const factoryRow = n => factory.rows[n]

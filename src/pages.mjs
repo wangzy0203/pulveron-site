@@ -1,4 +1,4 @@
-import {val,v,values,range,pairs,after,data,models,solutions,pages,pdf,arrow,e,ui,faq,email,phone,address,wa,greeting} from './content.mjs'
+import {val,v,tableRows,formCopy as copy,origin,range,pairs,after,data,models,solutions,pages,pdf,arrow,e,ui,faq,email,phone,address,greeting} from './content.mjs'
 import {image,action,link,contactLinks,intro,mail,tel} from './shell.mjs'
 import {head,section} from './equipment.mjs'
 export {about} from './factory.mjs'
@@ -43,30 +43,33 @@ export function lost() {
   return `<section class="dark lost"><div class="wrap enter"><strong>404</strong><h1>${v(486)}</h1><p>${v(487)}</p><div class="actions">${pairs(488).map(([s,url],i)=>action(s,url,i>0)).join('')}</div></div></section>`
 }
 function form() {
-  const options=[...models,...solutions].map(({tag,query})=>{
+  const mask='data-clarity-mask="true"'
+  const contexts=[...models,...solutions].map(({tag,query},i)=>{
     const [key,name]=[...new URLSearchParams(query.split('?')[1])][0]
-    return `<option value="${e(name)}" data-param="${key}" data-tag="${e(tag)}" data-wa="${e(greeting(tag))}">${e(name)}</option>`
-  }).join('')
-  const fields=values(460).slice(0,5).concat(values(460).slice(-2))
-  const attrs='data-clarity-mask="true"'
-  const names=['name','email','company','phone','equipment','mineral','requirements']
-  const controls=fields.map((label,i)=>{
-    const base=`name="${names[i]}" ${attrs}${label.endsWith('*')?' required':''}`
-    const input=i===4?`<select ${base}><option value="">${e(ui.prompt)}</option>${options}</select>`:
-      i===6?`<textarea ${base} rows="5" maxlength="4000"></textarea>`:
-      `<input type="${i===1?'email':i===3?'tel':'text'}" ${base} maxlength="254" autocomplete="${['name','email','organization','tel','off','off'][i]}">`
-    return `<label class="${i>3?'wide':''}">${e(label)}${input}${i===4?`<small id="prefill" hidden data-prefix="${e(ui.selected.split('{context}')[0])}" data-suffix="${e(ui.selected.split('{context}')[1])}"></small>`:''}</label>`
-  }).join('')
-  const fail=e(ui.failed).replace(email,mail()).replace('WhatsApp '+phone,link('WhatsApp '+phone,greeting()))
-  const direct=fail.slice(fail.indexOf('Please email'))
-  const states={missing:e(ui.missing)+' '+direct,emailInvalid:e(ui.emailInvalid)+' '+direct,
-    sending:e(ui.sending),failed:fail,sent:e(ui.sent)}
-  return `<form action="/api/inquiry.php" method="post" novalidate id="inquiry" data-location="form" ${attrs}>
-  <div hidden aria-hidden="true"><input type="text" name="website" autocomplete="off" tabindex="-1" ${attrs}></div>
-  <div class="fields">${controls}</div>
-  <button class="button" type="submit">${v(461)}${arrow}</button>
-  <div role="status" aria-live="polite" aria-atomic="true">${Object.entries(states).map(([key,message])=>`<p hidden data-state="${key}">${message}</p>`).join('')}</div>
-  <p class="notice">${v(462).replace('Privacy Policy.',link('Privacy Policy',val(462,1))+'.')}</p></form>`
+    const aliases=i<4?[name.split(' ')[0],name.slice(name.indexOf(' ')+1)]:i===4?['PV-AC','PV-DC']:[]
+    for (const table of [[119],[161],[204],[237],[261,271]][i]||[]) {
+      aliases.push(...tableRows(table).slice(1).map(row=>row[0]))
+    }
+    return {key,name,tag,aliases,path:i<models.length?pages[i+2].path:'',wa:greeting(tag)}
+  })
+  const states=['validation_error','fast_submit_retry','rate_limit_error','fallback_error','success_message']
+  const status=key=>e(copy[key]).replace(email,mail()).replace(phone,link(phone,greeting()))
+  return `<form action="/api/inquiry.php" method="post" novalidate id="inquiry" data-location="form" ${mask} data-contexts="${e(JSON.stringify(contexts))}">
+  <div hidden aria-hidden="true"><input type="text" name="website" autocomplete="off" tabindex="-1" ${mask}></div>
+  <input type="hidden" name="page_url" value="${origin}/contact/" ${mask}>
+  <input type="hidden" name="page_lang" value="en" ${mask}>
+  <input type="hidden" name="inferred_product" ${mask}>
+  <input type="hidden" name="form_loaded_at" ${mask}>
+  <div class="fields">
+    <label class="wide">${e(copy.name_label)}<input type="text" name="name" autocomplete="name" maxlength="254" placeholder="${e(copy.name_placeholder)}" ${mask}></label>
+    <label>${e(copy.email_label)}<input type="email" name="email" autocomplete="email" maxlength="254" aria-describedby="contact-hint" aria-errormessage="inquiry-status" placeholder="${e(copy.email_placeholder)}" ${mask}></label>
+    <label>${e(copy.whatsapp_label)}<input type="tel" name="whatsapp" autocomplete="tel" maxlength="64" aria-describedby="contact-hint" aria-errormessage="inquiry-status" placeholder="${e(copy.whatsapp_placeholder)}" ${mask}></label>
+    <p class="wide" id="contact-hint">${e(copy.contact_hint)}</p>
+    <label class="wide">${e(copy.message_label)}<textarea name="message" rows="4" maxlength="4000" placeholder="${e(copy.message_placeholder)}" ${mask}></textarea></label>
+  </div>
+  <button class="button" type="submit" ${mask}><span data-sending="${e(copy.submitting_button)}">${e(copy.submit_button)}</span>${arrow}</button>
+  <div id="inquiry-status" role="status" aria-live="polite" aria-atomic="true">${states.map(key=>`<p hidden data-state="${key}">${status(key)}</p>`).join('')}</div>
+  <p class="notice">${e(copy.privacy_note)}</p></form>`
 }
 export function contact() {
   const list=range(449,5,n=>`<li><strong>${v(n)}</strong><p>${e(after(n))}</p></li>`).join('')
